@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>posts</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./dist/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>My Tasks</h1>
+    </header>
+    <main>
+      <section id="taskContainer">
+        <input id="taskSearching" type="search" placeholder="Add a Task..." />
+        <select id="select">
+          <option class="btn lowBtn" value="low">Low</option>
+          <option class="btn mediumBtn" value="medium">Medium</option>
+          <option class="btn highBtn" value="high">High</option>
+        </select>
+        <button class="addButton">Add The Task</button>
+      </section>
+      <section id="taskContent">
+        <button class="taskBtn allBtn">
+          All<span class="allSpan">(0)</span>
+        </button>
+        <button class="taskBtn activeBtn">
+          Active<span class="activeSpan">(0)</span>
+        </button>
+        <button class="taskBtn completedBtn">
+          Completed<span class="completedSpan">(0)</span>
+        </button>
+      </section>
+    </main>
+    <footer>
+      <section id="footerContainer"></section>
+    </footer>
+  </body>
+</html>
