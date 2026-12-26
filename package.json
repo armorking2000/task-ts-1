@@ -1,5 +1,5 @@
 {
-  "name": "task-ts-1",
+  "name": "task-ts-2",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -9,7 +9,6 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
     "typescript": "^7.1.2"
   }

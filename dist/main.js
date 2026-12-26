@@ -1,58 +1,108 @@
 "use strict";
-//query selectors
+// ===== Query selectors =====
 const taskSearching = document.querySelector("#taskSearching");
 const select = document.querySelector("#select");
 const addButton = document.querySelector(".addButton");
-const footerContainer = document.querySelector("#footerContainer");
+const selectContainer = document.querySelector("#selectContainer");
+// Filter buttons (not used yet)
+const allBtn = document.querySelector(".allBtn");
+const activeBtn = document.querySelector(".activeBtn");
+const completedBtn = document.querySelector(".completedBtn");
+// Counters
+const allSpan = document.querySelector(".allSpan");
+const activeSpan = document.querySelector(".activeSpan");
+const completedSpan = document.querySelector(".completedSpan");
+// Read tasks from localStorage
 let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+//  Update the counters
+function updateCount(list) {
+    let done = 0;
+    for (const task of list) {
+        if (task.status === true) {
+            done = done + 1;
+        }
+    }
+    allSpan.textContent = "(" + list.length + ")";
+    activeSpan.textContent = "(" + (list.length - done) + ")";
+    completedSpan.textContent = "(" + done + ")";
+}
+// ===== Mark a task as done or not done =====
+function doneTsk(p, checkbox, title) {
+    p.status = checkbox.checked;
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+    if (p.status === true) {
+        title.style.textDecoration = "line-through";
+    }
+    else {
+        title.style.textDecoration = "none";
+    }
+    updateCount(tasks);
+}
+// ===== Show one task on the page =====
 function showTask(task) {
-    const container = document.createElement("div");
+    // Task box
+    const container = document.createElement("section");
     container.className = "container";
-    const input = document.createElement("input");
-    input.type = "checkbox";
+    // Checkbox
+    const inputTask = document.createElement("input");
+    inputTask.type = "checkbox";
+    inputTask.checked = task.status;
+    // Title
     const title = document.createElement("p");
     title.textContent = task.title;
-    const badge = document.createElement("span");
-    badge.textContent = task.priority;
-    badge.className = "badge " + task.priority;
-    const edit = document.createElement("button");
-    edit.className = "editButton";
-    const editImg = document.createElement("img");
-    editImg.src = "./src/icons/edit.svg";
-    const recycleBin = document.createElement("button");
-    recycleBin.className = "deleteBtn";
-    const deleteImg = document.createElement("img");
-    deleteImg.src = "./src/icons/recycle-bin.svg";
-    edit.appendChild(editImg);
-    recycleBin.appendChild(deleteImg);
-    container.appendChild(input);
+    // Priority label
+    const valuePriority = document.createElement("span");
+    valuePriority.textContent = task.priority;
+    valuePriority.className = "valuePriority " + task.priority;
+    // Edit button
+    const editButton = document.createElement("button");
+    editButton.className = "editButton";
+    const editImage = document.createElement("img");
+    editImage.src = "./icons/edit.svg";
+    // Delete button
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "deleteBtn";
+    const deleteImage = document.createElement("img");
+    deleteImage.src = "./icons/recycle-bin.svg";
+    // Add elements to the page
+    editButton.appendChild(editImage);
+    deleteButton.appendChild(deleteImage);
+    container.appendChild(inputTask);
     container.appendChild(title);
-    container.appendChild(badge);
-    container.appendChild(edit);
-    container.appendChild(recycleBin);
-    footerContainer.appendChild(container);
-    recycleBin.addEventListener("click", () => {
+    container.appendChild(valuePriority);
+    container.appendChild(editButton);
+    container.appendChild(deleteButton);
+    selectContainer.appendChild(container);
+    // Checkbox event
+    doneTsk(task, inputTask, title);
+    inputTask.addEventListener("change", () => {
+        doneTsk(task, inputTask, title);
+    });
+    // Delete event
+    deleteButton.addEventListener("click", () => {
         tasks = tasks.filter((item) => item.id !== task.id);
         localStorage.setItem("tasks", JSON.stringify(tasks));
         container.remove();
+        updateCount(tasks);
     });
-    edit.addEventListener("click", () => {
-        edit.hidden = true;
+    // Edit event
+    editButton.addEventListener("click", () => {
+        const editContent = document.createElement("div");
+        editContent.className = "editContent";
         const editInput = document.createElement("input");
         editInput.type = "text";
         editInput.value = task.title;
-        container.replaceChild(editInput, title);
-        const editContent = document.createElement("div");
-        editContent.className = "editContent";
         const editSave = document.createElement("button");
-        editSave.className = "editSave";
         editSave.textContent = "save";
+        editSave.className = "save";
         const editCancel = document.createElement("button");
-        editCancel.className = "editCancel";
         editCancel.textContent = "cancel";
+        editCancel.className = "cancel";
+        editContent.appendChild(editInput);
         editContent.appendChild(editSave);
         editContent.appendChild(editCancel);
         container.appendChild(editContent);
+        // Save the new title
         editSave.addEventListener("click", () => {
             if (editInput.value.trim() === "") {
                 return;
@@ -60,20 +110,15 @@ function showTask(task) {
             task.title = editInput.value.trim();
             title.textContent = task.title;
             localStorage.setItem("tasks", JSON.stringify(tasks));
-            container.replaceChild(title, editInput);
             editContent.remove();
-            edit.hidden = false;
         });
+        // Close without saving
         editCancel.addEventListener("click", () => {
-            container.replaceChild(title, editInput);
             editContent.remove();
-            edit.hidden = false;
         });
     });
 }
-for (const task of tasks) {
-    showTask(task);
-}
+// ===== Add a new task =====
 addButton.addEventListener("click", () => {
     if (taskSearching.value.trim() === "") {
         return;
@@ -82,10 +127,46 @@ addButton.addEventListener("click", () => {
         id: Date.now(),
         title: taskSearching.value.trim(),
         priority: select.value,
-        completed: false,
+        status: false,
     };
     tasks.push(task);
-    localStorage.setItem("tasks", JSON.stringify(tasks));
     showTask(task);
     taskSearching.value = "";
+    localStorage.setItem("tasks", JSON.stringify(tasks));
 });
+allBtn.addEventListener("click", () => {
+    allBtn.classList.add("active");
+    activeBtn.classList.remove("active");
+    completedBtn.classList.remove("active");
+    selectContainer.innerHTML = "";
+    for (const task of tasks) {
+        showTask(task);
+    }
+});
+activeBtn.addEventListener("click", () => {
+    activeBtn.classList.add("active");
+    allBtn.classList.remove("active");
+    completedBtn.classList.remove("active");
+    selectContainer.innerHTML = "";
+    for (const task of tasks) {
+        if (task.status === false) {
+            showTask(task);
+        }
+    }
+});
+completedBtn.addEventListener("click", () => {
+    completedBtn.classList.add("active");
+    allBtn.classList.remove("active");
+    activeBtn.classList.remove("active");
+    selectContainer.innerHTML = "";
+    for (const task of tasks) {
+        if (task.status === true) {
+            showTask(task);
+        }
+    }
+});
+// ===== Run when the page opens =====
+for (const task of tasks) {
+    showTask(task);
+}
+updateCount(tasks);

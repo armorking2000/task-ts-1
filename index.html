@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>posts</title>
     <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./dist/main.js"></script>
+    <script src="./dist/main.js" defer></script>
   </head>
   <body>
     <header>
@@ -15,9 +15,9 @@
       <section id="taskContainer">
         <input id="taskSearching" type="search" placeholder="Add a Task..." />
         <select id="select">
-          <option class="btn lowBtn" value="Low">Low</option>
-          <option class="btn mediumBtn" value="Medium">Medium</option>
-          <option class="btn highBtn" value="High">High</option>
+          <option class="btn Low" value="Low">Low</option>
+          <option class="btn Medium" value="Medium">Medium</option>
+          <option class="btn High" value="High">High</option>
         </select>
         <button class="addButton">Add The Task</button>
       </section>
@@ -32,9 +32,8 @@
           Completed<span class="completedSpan">(0)</span>
         </button>
       </section>
+      <section id="selectContainer">
+      </section>
     </main>
-    <footer>
-      <section id="footerContainer"></section>
-    </footer>
   </body>
 </html>
