@@ -73,7 +73,9 @@ button:hover {
   border-color: #1a6ef5;
   box-shadow: 0 0 0 3px rgba(26, 110, 245, 0.15);
 }
-
+html.darkblue {
+  background-color: #0f1b3d;
+}
 .taskBtn.active,
 .taskBtn.active:hover {
   background-color: #1a6ef5;

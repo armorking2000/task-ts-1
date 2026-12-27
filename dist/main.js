@@ -4,14 +4,14 @@ const taskSearching = document.querySelector("#taskSearching");
 const select = document.querySelector("#select");
 const addButton = document.querySelector(".addButton");
 const selectContainer = document.querySelector("#selectContainer");
-// Filter buttons
 const allBtn = document.querySelector(".allBtn");
 const activeBtn = document.querySelector(".activeBtn");
 const completedBtn = document.querySelector(".completedBtn");
-// Counters
 const allSpan = document.querySelector(".allSpan");
 const activeSpan = document.querySelector(".activeSpan");
 const completedSpan = document.querySelector(".completedSpan");
+const body = document.querySelector("html");
+const themeButton = document.querySelector(".themeButton");
 // Read tasks from localStorage
 let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
 //  Update the counters
@@ -118,6 +118,9 @@ function showTask(task) {
         });
     });
 }
+themeButton.addEventListener("click", () => {
+    body.classList.toggle("darkblue");
+});
 // addBuuton (add new task)
 addButton.addEventListener("click", () => {
     if (taskSearching.value.trim() === "") {

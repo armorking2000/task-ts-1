@@ -1,22 +1,16 @@
 // Query selectors
-const taskSearching = document.querySelector(
-  "#taskSearching",
-) as HTMLInputElement;
+const taskSearching = document.querySelector("#taskSearching") as HTMLInputElement;
 const select = document.querySelector("#select") as HTMLSelectElement;
 const addButton = document.querySelector(".addButton") as HTMLElement;
-const selectContainer = document.querySelector(
-  "#selectContainer",
-) as HTMLElement;
-
-// Filter buttons
+const selectContainer = document.querySelector("#selectContainer") as HTMLElement;
 const allBtn = document.querySelector(".allBtn") as HTMLElement;
 const activeBtn = document.querySelector(".activeBtn") as HTMLElement;
 const completedBtn = document.querySelector(".completedBtn") as HTMLElement;
-
-// Counters
 const allSpan = document.querySelector(".allSpan") as HTMLElement;
 const activeSpan = document.querySelector(".activeSpan") as HTMLElement;
 const completedSpan = document.querySelector(".completedSpan") as HTMLElement;
+const body = document.querySelector("html") as HTMLElement
+const themeButton = document.querySelector(".themeButton") as HTMLElement
 
 // Types
 type priority = "Low" | "Medium" | "High";
@@ -61,7 +55,7 @@ function doneTsk(
 }
 
 // Show one task on the page
-function showTask(task: myTask) {
+function showTask(task: myTask) : void {
   // Task box
   const container = document.createElement("section");
   container.className = "container";
@@ -155,7 +149,9 @@ function showTask(task: myTask) {
     });
   });
 }
-
+themeButton.addEventListener("click", ()=>{
+  body.classList.toggle("darkblue")
+})
 // addBuuton (add new task)
 addButton.addEventListener("click", () => {
   if (taskSearching.value.trim() === "") {
