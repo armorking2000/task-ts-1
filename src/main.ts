@@ -1,4 +1,4 @@
-// ===== Query selectors =====
+// Query selectors
 const taskSearching = document.querySelector(
   "#taskSearching",
 ) as HTMLInputElement;
@@ -8,7 +8,7 @@ const selectContainer = document.querySelector(
   "#selectContainer",
 ) as HTMLElement;
 
-// Filter buttons (not used yet)
+// Filter buttons
 const allBtn = document.querySelector(".allBtn") as HTMLElement;
 const activeBtn = document.querySelector(".activeBtn") as HTMLElement;
 const completedBtn = document.querySelector(".completedBtn") as HTMLElement;
@@ -32,7 +32,7 @@ interface myTask {
 let tasks: myTask[] = JSON.parse(localStorage.getItem("tasks") || "[]");
 
 //  Update the counters
-function updateCount(list: myTask[]): void {
+function updateCount(list: myTask[]) {
   let done = 0;
   for (const task of list) {
     if (task.status === true) {
@@ -44,7 +44,7 @@ function updateCount(list: myTask[]): void {
   completedSpan.textContent = "(" + done + ")";
 }
 
-// ===== Mark a task as done or not done =====
+// Mark a task for it's done or not 
 function doneTsk(
   p: myTask,
   checkbox: HTMLInputElement,
@@ -60,8 +60,8 @@ function doneTsk(
   updateCount(tasks);
 }
 
-// ===== Show one task on the page =====
-function showTask(task: myTask): void {
+// Show one task on the page
+function showTask(task: myTask) {
   // Task box
   const container = document.createElement("section");
   container.className = "container";
@@ -92,7 +92,7 @@ function showTask(task: myTask): void {
   const deleteImage = document.createElement("img");
   deleteImage.src = "./icons/recycle-bin.svg";
 
-  // Add elements to the page
+  // appendChild
   editButton.appendChild(editImage);
   deleteButton.appendChild(deleteImage);
   container.appendChild(inputTask);
@@ -108,7 +108,7 @@ function showTask(task: myTask): void {
     doneTsk(task, inputTask, title);
   });
 
-  // Delete event
+  // Delete button
   deleteButton.addEventListener("click", () => {
     tasks = tasks.filter((item) => item.id !== task.id);
     localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -116,7 +116,7 @@ function showTask(task: myTask): void {
     updateCount(tasks);
   });
 
-  // Edit event
+  // Edit button
   editButton.addEventListener("click", () => {
     const editContent = document.createElement("div");
     editContent.className = "editContent";
@@ -156,7 +156,7 @@ function showTask(task: myTask): void {
   });
 }
 
-// ===== Add a new task =====
+// addBuuton (add new task)
 addButton.addEventListener("click", () => {
   if (taskSearching.value.trim() === "") {
     return;
@@ -210,7 +210,7 @@ completedBtn.addEventListener("click", () => {
   }
 });
 
-// ===== Run when the page opens =====
+// Run when the page open
 for (const task of tasks) {
   showTask(task);
 }
